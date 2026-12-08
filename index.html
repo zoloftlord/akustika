@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Акустика — Магазин музыкальной техники в Санкт-Петербурге</title>
+  <style>
+    :root {
+      --bg-dark: #0f1115;
+      --bg-card: #181b22;
+      --bg-light: #222630;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2e3440;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Шапка и навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+
+    .logo svg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Главный экран (Hero) */
+    .hero {
+      padding: 80px 0 70px;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 50%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background-color: var(--accent);
+      color: #111;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero-image-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-image-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .hero-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Общие стили секций */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      max-width: 680px;
+    }
+
+    /* О магазине */
+    .about-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+
+    .about-box p {
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      color: #e5e7eb;
+    }
+
+    .about-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .feature-item {
+      background-color: var(--bg-light);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-item h3 {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Галерея / Каталог (CSS Grid) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .gallery-img-wrap {
+      background-color: #ffffff;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .gallery-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .gallery-info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gallery-info h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .gallery-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    /* Форма обратной связи */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-details {
+      background-color: var(--bg-card);
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-details h3 {
+      margin-bottom: 16px;
+      font-size: 1.3rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-list li {
+      color: var(--text-muted);
+    }
+
+    .contact-list strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .contact-list a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    form {
+      background-color: var(--bg-card);
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .form-status.error {
+      color: #f87171;
+    }
+
+    .form-status.success {
+      color: #34d399;
+    }
+
+    /* Футер */
+    footer {
+      background-color: #0a0b0e;
+      padding: 40px 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Адаптивность для планшетов и смартфонов */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        height: auto;
+        padding: 14px 0;
+        gap: 12px;
+      }
+
+      nav ul {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 48px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка и навигационное меню -->
+  <header>
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <!-- Адаптивная SVG-графика (авторский логотип магазина "Акустика") -->
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#F59E0B"/>
+          <rect x="10" y="20" width="4" height="8" rx="2" fill="#0F1115"/>
+          <rect x="17" y="13" width="4" height="22" rx="2" fill="#0F1115"/>
+          <rect x="24" y="9" width="4" height="30" rx="2" fill="#0F1115"/>
+          <rect x="31" y="15" width="4" height="18" rx="2" fill="#0F1115"/>
+          <rect x="38" y="21" width="4" height="6" rx="2" fill="#0F1115"/>
+        </svg>
+        <span>Акустика</span>
+      </a>
+
+      <nav aria-label="Основная навигация">
+        <ul>
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#about">О магазине</a></li>
+          <li><a href="#gallery">Оборудование</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Раздел 1: Главная -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Санкт-Петербург • Студийный и концертный звук</span>
+        <h1>Профессиональная звуковая техника для вашей студии</h1>
+        <p>Подбираем микрофоны, звуковые интерфейсы и студийные наушники для записи вокала, подкастов, стриминга и сведения треков.</p>
+        <a href="#gallery" class="btn">Смотреть каталог</a>
+      </div>
+
+      <div class="hero-image-card">
+        <!-- Оригинальное фото пользователя -->
+        <img src="setup.jpg" alt="Рабочее место со студийным микрофоном, наушниками Audio-Technica и картой Audient iD4">
+        <p class="hero-caption">Реальный студийный комплект, собранный в магазине «Акустика»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Раздел 2: О магазине (уникальный текст > 300 символов) -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">О магазине «Акустика»</h2>
+      <p class="section-subtitle">Локальный шоурум звукового оборудования в Санкт-Петербурге для музыкантов, звукорежиссёров и контент-мейкеров.</p>
+
+      <div class="about-box">
+        <p>Магазин «Акустика» в Санкт-Петербурге помогает музыкантам, дикторам, блогерам и звукорежиссёрам собрать идеальный тракт для записи и мониторинга звука. Мы не просто продаём коробки с техникой, а подбираем связки оборудования под конкретную задачу и акустику вашего помещения: от домашней студии до коммерческого продакшена.</p>
+        <p>В нашем шоуруме в Петербурге можно вживую протестировать конденсаторные микрофоны, сравнить звучание закрытых мониторных наушников и проверить работу аудиоинтерфейсов на реальных проектах перед покупкой.</p>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <h3>Тест перед покупкой</h3>
+            <p>Подключим любой микрофон и наушники в нашей комнате прослушивания в СПб.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Официальная гарантия</h3>
+            <p>Работаем напрямую с проверенными дистрибьюторами и российскими брендами.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Помощь в настройке</h3>
+            <p>Подскажем по коммутации, фантомному питанию, стойкам и акустике комнаты.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Раздел 3: Галерея изображений (5 карточек в сетке CSS Grid) -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Популярное оборудование</h2>
+      <p class="section-subtitle">Проверенные модели микрофонов, интерфейсов и наушников в наличии.</p>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="headphones.jpg" alt="Студийные наушники Audio-Technica ATH-M40x">
+          </div>
+          <div class="gallery-info">
+            <div>
+              <h3>Audio-Technica ATH-M40x</h3>
+              <p>Закрытые мониторные наушники с честной АЧХ для трекинга и сведения.</p>
+            </div>
+            <span class="price">12 900 ₽</span>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="interface.jpg" alt="Аудиоинтерфейс Audient iD4">
+          </div>
+          <div class="gallery-info">
+            <div>
+              <h3>Audient iD4</h3>
+              <p>Компактный USB-аудиоинтерфейс с консольным предусилителем класса А.</p>
+            </div>
+            <span class="price">18 500 ₽</span>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="mic-akg.jpg" alt="Конденсаторный микрофон AKG P120">
+          </div>
+          <div class="gallery-info">
+            <div>
+              <h3>AKG P120</h3>
+              <p>Универсальный студийный конденсаторный микрофон с аттенюатором -20 дБ.</p>
+            </div>
+            <span class="price">11 400 ₽</span>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="mic-soyuz-gold.jpg" alt="Студийный микрофон Союз 017">
+          </div>
+          <div class="gallery-info">
+            <div>
+              <h3>Союз 017</h3>
+              <p>Флагманский ручной микрофон с тёплым, детализированным характером звучания.</p>
+            </div>
+            <span class="price">249 000 ₽</span>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="mic-soyuz-1973.jpg" alt="Студийный микрофон Союз 1973">
+          </div>
+          <div class="gallery-info">
+            <div>
+              <h3>Союз 1973</h3>
+              <p>Компактный FET-микрофон с фирменным капсюлем S23 для вокала и инструментов.</p>
+            </div>
+            <span class="price">69 900 ₽</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Раздел 4: Контакты и форма обратной связи -->
+  <section id="contacts">
+    <div class="container">
+      <h2 class="section-title">Связаться с нами</h2>
+      <p class="section-subtitle">Оставьте заявку на консультацию или подбор комплекта под ваш бюджет.</p>
+
+      <div class="contact-grid">
+        <div class="contact-details">
+          <h3>Контакты шоурума</h3>
+          <ul class="contact-list">
+            <li>
+              <strong>Город:</strong>
+              г. Санкт-Петербург
+            </li>
+            <li>
+              <strong>Телефон:</strong>
+              <a href="tel:+79963221652">+7 (996) 322-16-52</a>
+            </li>
+            <li>
+              <strong>Электронная почта:</strong>
+              <a href="mailto:nk13nikitakharlamov@gmail.com">nk13nikitakharlamov@gmail.com</a>
+            </li>
+            <li>
+              <strong>Telegram для быстрой связи:</strong>
+              <a href="https://t.me/percocetlife" target="_blank" rel="noopener noreferrer">@percocetlife</a>
+            </li>
+          </ul>
+        </div>
+
+        <form id="feedbackForm" novalidate>
+          <div class="form-group">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Например, Алексей" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" placeholder="Какое оборудование вас интересует?" required></textarea>
+          </div>
+
+          <button type="submit" class="btn">Отправить сообщение</button>
+          <p id="formStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <p>© 2026 Магазин «Акустика» (Санкт-Петербург). Выполнил: Харламов Никита.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="tel:+79963221652">+7 (996) 322-16-52</a>
+        <a href="mailto:nk13nikitakharlamov@gmail.com">nk13nikitakharlamov@gmail.com</a>
+      </div>
+
+      <!-- Минимум 2 ссылки на соцсети с иконками -->
+      <div class="socials">
+        <a href="https://t.me/percocetlife" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M1
